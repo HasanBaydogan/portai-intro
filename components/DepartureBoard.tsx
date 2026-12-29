@@ -140,7 +140,7 @@ function Row({
   );
 }
 
-/** Airport departures board listing every product and service line. */
+/** Split-flap overview board listing every product and service line. */
 export default function DepartureBoard({ heading, headingAlt, hint, cols, rows, locale }: BoardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(0);
@@ -185,9 +185,9 @@ export default function DepartureBoard({ heading, headingAlt, hint, cols, rows, 
     <div className="board" ref={ref} data-rv="scale">
       <div className="board-top">
         <span className="board-title">
-          <Icon name="jet" />
+          <Icon name="grid" />
           {heading}
-          <small>{headingAlt}</small>
+          {headingAlt && <small>{headingAlt}</small>}
         </span>
         <span className="board-clock" aria-hidden>
           <small>{date}</small>
@@ -206,7 +206,7 @@ export default function DepartureBoard({ heading, headingAlt, hint, cols, rows, 
 
       <div className="board-rows">
         {rows.map((row, i) => (
-          <Row row={row} index={i} play={play} cols={cols} key={row.code} />
+          <Row row={row} index={i} play={play} cols={cols} key={row.href} />
         ))}
       </div>
 

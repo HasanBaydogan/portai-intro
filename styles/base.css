@@ -356,3 +356,14 @@ h5 {
     transition-delay: 0s !important;
   }
 }
+
+/* Gentle float used by hero overlays */
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}

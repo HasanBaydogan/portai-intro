@@ -46,14 +46,9 @@ export type StripItem = { label: string; value: string; on?: boolean };
 /** Looks up the departures-board entry of a page so its hero can show flight, gate and status. */
 export function useFlightStrip(href: string): StripItem[] | undefined {
   const { t } = useLanguage();
-  const row = t.home.board.rows.find((r) => r.href === href);
-  if (!row) return undefined;
-  const c = t.home.board.cols;
-  return [
-    { label: c.flight, value: row.code },
-    { label: c.gate, value: row.gate },
-    { label: c.status, value: row.status, on: row.tone !== 'muted' },
-  ];
+  // Flight wording is reserved for the aviation product.
+  if (href !== '/products/fly-ai') return undefined;
+  return t.home.board.flyStrip.map((item, i, all) => ({ ...item, on: i === all.length - 1 }));
 }
 
 type PageHeroProps = {
@@ -207,7 +202,6 @@ export function OtherProducts({ current }: { current: string }) {
             >
               <div className="next-top">
                 <img src={p.logo} alt={p.name} />
-                <span className="next-code">{p.code}</span>
               </div>
               <h3 className="h3">{p.title}</h3>
               <p>{p.desc}</p>

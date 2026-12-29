@@ -20,7 +20,7 @@ export default function NotFoundPage() {
           <div className="container nf-inner">
             <div className="nf-board" aria-hidden>
               <div className="nf-board-row">
-                <span className="nf-k">{cols.flight}</span>
+                <span className="nf-k">{n.codeLabel}</span>
                 <span className="nf-cells nf-cells--sm">
                   {prefix.split('').map((ch, i) => (
                     <i key={i}>{ch}</i>

@@ -50,7 +50,7 @@ export default function ServicesPage() {
           visual={
             <nav className="gates" aria-label={x.terminal}>
               <p className="gates-head">
-                <Icon name="plane" />
+                <Icon name="grid" />
                 {x.terminal}
               </p>
               <ul>
@@ -63,7 +63,6 @@ export default function ServicesPage() {
                       </span>
                       <span className="gate-name">{card.label}</span>
                       <span className="gate-meta">
-                        <span>{flight?.code}</span>
                         <span className={`gate-status${card.ready ? ' on' : ''}`}>
                           <i className="dot" />
                           {flight?.status}
@@ -96,9 +95,6 @@ export default function ServicesPage() {
                       <Icon name={card.icon as IconName} />
                     </span>
                     <span className="line-label">{card.label}</span>
-                    <span className="line-code">
-                      {flight?.code} · {flight?.gate}
-                    </span>
                     {!card.ready && <span className="chip chip--amber">{p.soonBadge}</span>}
                   </div>
                   <h3 className="h2 line-title">{card.title}</h3>

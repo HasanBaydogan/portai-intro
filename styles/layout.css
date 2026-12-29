@@ -677,3 +677,8 @@ main {
   border-top: 1px solid var(--line);
   background: var(--bg-2);
 }
+
+/* The scroll bar keeps its line; the aircraft marker is no longer shown. */
+.hdr-progress-plane {
+  display: none;
+}

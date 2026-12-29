@@ -4,11 +4,10 @@ import Layout from '@/components/Layout';
 import Seo from '@/components/Seo';
 import Globe from '@/components/Globe';
 import DepartureBoard from '@/components/DepartureBoard';
-import BoardingPass from '@/components/BoardingPass';
 import { ContactForm } from '@/components/SiteForms';
 import { Icon, type IconName } from '@/components/Icons';
 import { CountUp, Rich, Runway, SectionHead, nb, stagger } from '@/components/ui';
-import { ExportMock, ScoreRing } from '@/components/mocks/ExportMocks';
+import { ExportMock } from '@/components/mocks/ExportMocks';
 import { RfqMock } from '@/components/mocks/FlyMocks';
 import { EmailFlowMock } from '@/components/mocks/ErpMocks';
 import {
@@ -131,31 +130,6 @@ export default function Home() {
 
           <div className="hero-globe">
             <Globe className="hero-canvas" label={h.globeAria} originLabel={h.legend.origin} />
-
-            <div className="hero-float hero-float--score" aria-hidden>
-              <ScoreRing score={92} size={60} />
-              <div>
-                <p className="hf-k">{h.float.scoreLabel}</p>
-                <p className="hf-t">{h.float.scoreMarket}</p>
-                <p className="hf-s">{h.float.scoreNote}</p>
-              </div>
-            </div>
-
-            <div className="hero-float hero-float--rfq" aria-hidden>
-              <span className="hf-icon">
-                <Icon name="doc" />
-              </span>
-              <div>
-                <p className="hf-k">
-                  {h.float.rfqLabel} · {h.float.rfqMeta}
-                </p>
-                <p className="hf-t">
-                  <span className="dot dot--pulse" />
-                  {h.float.rfqState}
-                </p>
-              </div>
-              <span className="hf-time">{h.float.rfqTime}</span>
-            </div>
           </div>
 
           <div className="container-wide hero-inner">
@@ -463,7 +437,6 @@ export default function Home() {
                 <Rich text={h.contactSec.title} />
               </h2>
               <p className="lead">{nb(t.contact.formLead)}</p>
-              <BoardingPass />
             </div>
             <div className="card card-pad contact-card" data-rv="scale">
               <ContactForm

@@ -74,12 +74,6 @@
   font-size: 0.34em;
   color: var(--text-3);
 }
-.hero-float .ring-val small {
-  display: none;
-}
-.hero-float .ring-fg {
-  animation: ring-fill 1.8s var(--ease-out) 1.2s backwards;
-}
 @keyframes ring-fill {
   from {
     stroke-dashoffset: 263.9;

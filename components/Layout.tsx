@@ -216,7 +216,6 @@ export default function Layout({ children }: LayoutProps) {
                         className={`pnav-item pnav-item--${p.key}`}
                         onClick={closeAll}
                       >
-                        <span className="pnav-code">{p.code}</span>
                         <img className="pnav-logo" src={p.logo} alt={p.name} />
                         <span className="chip">{p.tag}</span>
                         <span className="pnav-title">{p.title}</span>
