@@ -2,6 +2,39 @@
 
 import { FormEvent, useState } from 'react';
 import { submitCareerForm, submitContactForm } from '@/lib/formsApi';
+import { Icon } from './Icons';
+
+type Status = 'idle' | 'sending' | 'ok' | 'err';
+
+function FormActions({
+  status,
+  error,
+  labels,
+}: {
+  status: Status;
+  error: string;
+  labels: { submit: string; sending: string; success: string; error: string };
+}) {
+  return (
+    <div className="form-actions">
+      <button className="btn btn-primary btn-lg" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? labels.sending : labels.submit}
+        <Icon name="arrow" className="arr" />
+      </button>
+      <p className="form-live" role="status" aria-live="polite">
+        {status === 'ok' && (
+          <span className="form-status form-status--ok">
+            <Icon name="check" />
+            {labels.success}
+          </span>
+        )}
+        {status === 'err' && (
+          <span className="form-status form-status--err">{error || labels.error}</span>
+        )}
+      </p>
+    </div>
+  );
+}
 
 type ContactLabels = {
   name: string;
@@ -24,7 +57,7 @@ type CareerLabels = ContactLabels & {
 };
 
 export function ContactForm({ labels, defaultSubject }: { labels: ContactLabels; defaultSubject?: string }) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle');
+  const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -52,46 +85,40 @@ export function ContactForm({ labels, defaultSubject }: { labels: ContactLabels;
   }
 
   return (
-    <form className="site-form" onSubmit={onSubmit}>
-      <div className="site-form-grid">
-        <label>
+    <form className="form" onSubmit={onSubmit} aria-busy={status === 'sending'}>
+      <div className="form-grid">
+        <label className="field">
           <span>{labels.name}</span>
           <input name="name" required autoComplete="name" />
         </label>
-        <label>
+        <label className="field">
           <span>{labels.email}</span>
           <input name="email" type="email" required autoComplete="email" />
         </label>
-        <label>
+        <label className="field">
           <span>{labels.phone}</span>
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
-        <label>
+        <label className="field">
           <span>{labels.company}</span>
           <input name="company" autoComplete="organization" />
         </label>
-        <label className="site-form-full">
+        <label className="field field--full">
           <span>{labels.subject}</span>
           <input name="subject" defaultValue={defaultSubject} />
         </label>
-        <label className="site-form-full">
+        <label className="field field--full">
           <span>{labels.message}</span>
           <textarea name="message" rows={5} required />
         </label>
       </div>
-      <div className="site-form-actions">
-        <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? labels.sending : labels.submit}
-        </button>
-        {status === 'ok' && <p className="site-form-success">{labels.success}</p>}
-        {status === 'err' && <p className="site-form-error">{error || labels.error}</p>}
-      </div>
+      <FormActions status={status} error={error} labels={labels} />
     </form>
   );
 }
 
 export function CareerForm({ labels }: { labels: CareerLabels }) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle');
+  const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -125,41 +152,35 @@ export function CareerForm({ labels }: { labels: CareerLabels }) {
   }
 
   return (
-    <form className="site-form" onSubmit={onSubmit}>
-      <div className="site-form-grid">
-        <label>
+    <form className="form" onSubmit={onSubmit} aria-busy={status === 'sending'}>
+      <div className="form-grid">
+        <label className="field">
           <span>{labels.name}</span>
           <input name="name" required autoComplete="name" />
         </label>
-        <label>
+        <label className="field">
           <span>{labels.email}</span>
           <input name="email" type="email" required autoComplete="email" />
         </label>
-        <label>
+        <label className="field">
           <span>{labels.phone}</span>
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
-        <label>
+        <label className="field">
           <span>{labels.role}</span>
           <input name="role" required />
         </label>
-        <label className="site-form-full">
+        <label className="field field--full">
           <span>{labels.note}</span>
           <textarea name="note" rows={4} />
         </label>
-        <label className="site-form-full">
+        <label className="field field--full">
           <span>{labels.cv}</span>
           <input name="cv" type="file" accept="application/pdf,.pdf" required />
           <small>{labels.cvHint}</small>
         </label>
       </div>
-      <div className="site-form-actions">
-        <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? labels.sending : labels.submit}
-        </button>
-        {status === 'ok' && <p className="site-form-success">{labels.success}</p>}
-        {status === 'err' && <p className="site-form-error">{error || labels.error}</p>}
-      </div>
+      <FormActions status={status} error={error} labels={labels} />
     </form>
   );
 }

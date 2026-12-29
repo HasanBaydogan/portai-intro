@@ -1,0 +1,75 @@
+/* Design tokens — AI PORT "night flight" theme. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #04070d;
+  --bg-2: #060a13;
+  --surface: #0a101c;
+  --surface-2: #0e1626;
+  --surface-3: #141e33;
+
+  /* Hairlines */
+  --line: rgba(150, 178, 235, 0.1);
+  --line-2: rgba(150, 178, 235, 0.18);
+  --line-3: rgba(150, 178, 235, 0.32);
+
+  /* Text */
+  --text: #eef3fb;
+  --text-2: #a8b5cc;
+  --text-3: #71809a;
+
+  /* Brand — sampled from the AI PORT mark, lifted for dark backgrounds */
+  --brand: #46b6ee;
+  --brand-hi: #9bdcff;
+  --brand-lo: #2378be;
+  --brand-rgb: 70, 182, 238;
+
+  /* Signal colours */
+  --amber: #ffb950;
+  --amber-rgb: 255, 185, 80;
+  --green: #45e0a0;
+  --green-rgb: 69, 224, 160;
+  --violet: #9d8fff;
+  --violet-rgb: 157, 143, 255;
+  --rose: #ff7d92;
+  --rose-rgb: 255, 125, 146;
+
+  --grad-brand: linear-gradient(135deg, #9bdcff 0%, #46b6ee 45%, #2378be 100%);
+  --grad-text: linear-gradient(100deg, #ffffff 0%, #c4e8ff 42%, #5cc2f5 100%);
+
+  /* Per-section accent; product sections override it */
+  --accent: var(--brand);
+  --accent-rgb: var(--brand-rgb);
+
+  /* Type — real families are injected by next/font in _app.tsx */
+  --font-display: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --container-wide: 1380px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(84px, 11vw, 156px);
+  --hdr-h: 72px;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.21, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.44, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --hdr-h: 62px;
+  }
+}

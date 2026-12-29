@@ -1,74 +1,127 @@
 import Link from 'next/link';
-import ServiceShell from '@/components/ServiceShell';
+import { Icon, type IconName } from '@/components/Icons';
+import { Faq, Rich, SectionHead, stagger } from '@/components/ui';
+import { PageHero, ServiceFrame, useFlightStrip } from '@/components/page';
+import { AgentMock } from '@/components/mocks/ServiceVisuals';
 import { useLanguage } from '@/lib/LanguageContext';
+import { trimArrow } from '@/lib/text';
+
+const CAP_ICONS: IconName[] = ['target', 'rocket', 'layers', 'code', 'agent', 'flow'];
 
 export default function AiServicesPage() {
   const { t } = useLanguage();
   const p = t.aiServicesPage;
+  const x = t.aiX;
+  const strip = useFlightStrip('/services/ai');
+  const caps = t.megaServices.lines.find((l) => l.key === 'ai')?.items ?? [];
 
   return (
-    <ServiceShell
-      currentKey="ai"
-      headTitle={p.headTitle}
-      label={t.nav.aiServices}
-      title={p.heroTitle}
-      lead={p.heroLead}
-      cta={p.heroCta}
-      secondary={{ label: p.heroSecondary, href: '/#products' }}
-      ctaTitle={p.ctaTitle}
-      ctaText={p.ctaText}
-      ctaBtn={p.ctaBtn}
+    <ServiceFrame
+      current="ai"
+      seo={{ title: p.headTitle, description: t.meta.ai }}
+      cta={{ title: p.ctaTitle, text: p.ctaText, btn: p.ctaBtn }}
     >
+      <PageHero
+        crumbs={[{ label: t.ui.services, href: '/services' }, { label: t.nav.aiServices }]}
+        chips={<span className="chip chip--accent">{t.nav.aiServices}</span>}
+        title={x.heroTitle}
+        lead={p.heroLead}
+        strip={strip}
+        actions={
+          <>
+            <Link className="btn btn-primary btn-lg" href="/contact">
+              {p.heroCta}
+              <Icon name="arrow" className="arr" />
+            </Link>
+            <Link className="btn btn-ghost btn-lg" href="/#products">
+              {p.heroSecondary}
+            </Link>
+          </>
+        }
+        visual={<AgentMock />}
+      />
+
       <section className="section" id="paths">
         <div className="container">
-          <div className="section-head reveal">
-            <h2 className="section-title">{p.pathsTitle}</h2>
-            <p className="section-subtitle">{p.pathsLead}</p>
-          </div>
+          <SectionHead split index="01" eyebrow={x.pathsEyebrow} title={p.pathsTitle} lead={p.pathsLead} />
 
-          <div className="service-paths reveal-stagger">
-            {p.paths.map((path) => (
-              <article className="service-path" key={path.stage}>
-                <span className="service-path-stage">{path.stage}</span>
-                <h3>{path.title}</h3>
-                <p>{path.desc}</p>
-                <p className="service-path-meta">{path.meta}</p>
-                <h4>{path.getsTitle}</h4>
-                <ul>
-                  {path.gets.map((item) => (
-                    <li key={item}>{item}</li>
+          <div className="paths">
+            {p.paths.map((path, i) => (
+              <article className="card path" key={path.stage} data-rv="" style={stagger(i)}>
+                <header className="path-head">
+                  <span className="path-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="path-stage">{path.stage}</span>
+                </header>
+                <h3 className="h3">{path.title}</h3>
+                <p className="path-desc">{path.desc}</p>
+                <ul className="path-meta">
+                  {path.meta.split(' | ').map((m) => (
+                    <li key={m}>
+                      <Icon name="clock" />
+                      {m}
+                    </li>
                   ))}
                 </ul>
-                <Link className="link" href="/contact">
-                  {path.cta}
+                <p className="path-gets">{path.getsTitle}</p>
+                <ul className="checks">
+                  {path.gets.map((g) => (
+                    <li key={g}>{g}</li>
+                  ))}
+                </ul>
+                <Link className="tlink" href="/contact">
+                  {trimArrow(path.cta)}
+                  <Icon name="arrow" />
                 </Link>
               </article>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="why-box reveal">
-            <h4>{p.ecomTitle}</h4>
-            <p className="pkg-required-text">{p.ecomText}</p>
-            <Link className="link" href="/services/e-commerce/ai-content">
+      <section className="section section--alt" id="capabilities">
+        <div className="container">
+          <SectionHead center index="02" eyebrow={x.capsEyebrow} title={x.capsTitle} />
+          <ul className="caps">
+            {caps.map((c, i) => (
+              <li className="card cap" key={c.label} data-rv="" style={stagger(i)}>
+                <span className="icon-tile">
+                  <Icon name={CAP_ICONS[i % CAP_ICONS.length]} />
+                </span>
+                <span>{c.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <Link className="card card--lift xlink tone-green" href="/services/e-commerce/ai-content" data-rv="">
+            <span className="icon-tile">
+              <Icon name="image" />
+            </span>
+            <span className="xlink-copy">
+              <b>{p.ecomTitle}</b>
+              <span>{p.ecomText}</span>
+            </span>
+            <span className="tlink">
               {p.ecomCta}
-            </Link>
-          </div>
+              <Icon name="arrow" />
+            </span>
+          </Link>
         </div>
       </section>
 
       <section className="section" id="faq">
-        <div className="container">
-          <h2 className="section-title reveal">{p.faqTitle}</h2>
-          <div className="faq-grid reveal-stagger">
-            {p.faqs.map((faq) => (
-              <div className="faq-item" key={faq.q}>
-                <h4>{faq.q}</h4>
-                <p>{faq.a}</p>
-              </div>
-            ))}
+        <div className="container faq-grid">
+          <div className="faq-side" data-rv="">
+            <p className="eyebrow">
+              <span className="idx">03</span>
+              {x.faqEyebrow}
+            </p>
+            <h2 className="h2">
+              <Rich text={p.faqTitle} />
+            </h2>
           </div>
+          <Faq items={p.faqs} />
         </div>
       </section>
-    </ServiceShell>
+    </ServiceFrame>
   );
 }

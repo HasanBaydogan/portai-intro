@@ -17,21 +17,40 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const STORAGE_KEY = 'aiport-lang';
+
+/** Storage can be blocked (private mode, embedded views); never let that break the page. */
+const readSaved = (): Lang | null => {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === 'tr' || saved === 'en' ? saved : null;
+  } catch {
+    return null;
+  }
+};
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Lang>('tr');
 
+  // The server always renders Turkish; restore the visitor's choice after hydration.
   useEffect(() => {
-    const saved = window.localStorage.getItem('aiport-lang');
-    if (saved === 'tr' || saved === 'en') setLanguageState(saved);
+    const saved = readSaved();
+    if (saved) setLanguageState(saved);
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem('aiport-lang', language);
   }, [language]);
 
+  // Persist only an explicit choice. Writing from an effect would store the
+  // default before the saved value is applied and lose it on the next load.
   const setLanguage = useCallback((lang: Lang) => {
     setLanguageState(lang);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* storage unavailable: the choice lasts for this visit only */
+    }
   }, []);
 
   const value = useMemo(

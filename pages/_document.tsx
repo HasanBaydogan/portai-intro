@@ -4,20 +4,16 @@ export default function Document() {
   return (
     <Html lang="tr">
       <Head>
+        <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/favicon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        <meta
-          name="description"
-          content="AI PORT — Export AI and FLY AI platforms for export intelligence and aviation supply chain."
-        />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="color-scheme" content="dark" />
+        <meta property="og:site_name" content="AI PORT" />
+        <meta property="og:type" content="website" />
       </Head>
       <body>
+        {/* Marks JS as available before first paint, so scroll-reveal can hide content safely. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <Main />
         <NextScript />
       </body>

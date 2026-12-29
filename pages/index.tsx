@@ -1,220 +1,248 @@
-import { useEffect, useState } from 'react';
-import Head from 'next/head';
+import { useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import Layout from '@/components/Layout';
+import Seo from '@/components/Seo';
+import Globe from '@/components/Globe';
+import DepartureBoard from '@/components/DepartureBoard';
+import BoardingPass from '@/components/BoardingPass';
 import { ContactForm } from '@/components/SiteForms';
+import { Icon, type IconName } from '@/components/Icons';
+import { CountUp, Rich, Runway, SectionHead, nb, stagger } from '@/components/ui';
+import { ExportMock, ScoreRing } from '@/components/mocks/ExportMocks';
+import { RfqMock } from '@/components/mocks/FlyMocks';
+import { EmailFlowMock } from '@/components/mocks/ErpMocks';
+import {
+  AiVisual,
+  CommerceVisual,
+  HardwareVisual,
+  ProductVisual,
+} from '@/components/mocks/ServiceVisuals';
 import { useLanguage } from '@/lib/LanguageContext';
 import { partnerLogos } from '@/lib/partnerLogos';
 
+const SERVICE_VISUALS: Record<string, ReactNode> = {
+  ai: <AiVisual />,
+  'digital-product': <ProductVisual />,
+  'e-commerce': <CommerceVisual />,
+  hardware: <HardwareVisual />,
+};
+
+type ShowcaseProps = {
+  id: string;
+  tone: 'brand' | 'amber' | 'violet';
+  reverse?: boolean;
+  logo: string;
+  logoAlt: string;
+  tag: string;
+  badge?: string;
+  title: string;
+  desc: string;
+  bullets: readonly string[];
+  footer: ReactNode;
+  cta: string;
+  href: string;
+  external: { label: string; href: string };
+  visual: ReactNode;
+};
+
+function Showcase({
+  id,
+  tone,
+  reverse,
+  logo,
+  logoAlt,
+  tag,
+  badge,
+  title,
+  desc,
+  bullets,
+  footer,
+  cta,
+  href,
+  external,
+  visual,
+}: ShowcaseProps) {
+  return (
+    <article className={`showcase tone-${tone}${reverse ? ' showcase--rev' : ''}`} id={id}>
+      <div className="showcase-copy" data-rv="">
+        <div className="showcase-brand">
+          <img src={logo} alt={logoAlt} />
+          <span className="chip">{tag}</span>
+          {badge && <span className="chip chip--violet">{badge}</span>}
+        </div>
+        <h3 className="h2 showcase-title">
+          <Rich text={title} />
+        </h3>
+        <p className="showcase-desc">{desc}</p>
+        <ul className="checks">
+          {bullets.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+        {footer}
+        <div className="btn-row">
+          <Link className="btn btn-primary" href={href}>
+            {cta}
+            <Icon name="arrow" className="arr" />
+          </Link>
+          <a className="btn btn-ghost" href={external.href} target="_blank" rel="noopener noreferrer">
+            {external.label}
+            <Icon name="arrowUp" className="arr-up" />
+          </a>
+        </div>
+      </div>
+      <div className="showcase-visual" data-rv="scale">
+        {visual}
+      </div>
+    </article>
+  );
+}
+
+function MiniStats({ items }: { items: readonly { value: string; label: string }[] }) {
+  return (
+    <dl className="showcase-stats">
+      {items.map((s) => (
+        <div key={s.label}>
+          <dt>
+            <CountUp text={s.value} />
+          </dt>
+          <dd>{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function Home() {
   const { language, t } = useLanguage();
-  const [openAdvantage, setOpenAdvantage] = useState<number | null>(null);
-  const [heroSlide, setHeroSlide] = useState(0);
-  const [heroProgress, setHeroProgress] = useState(0);
-
-  useEffect(() => {
-    setHeroSlide(0);
-    setHeroProgress(0);
-  }, [language]);
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const slides = t.hero.slides;
-    if (!slides.length) return;
-
-    if (reduce) {
-      setHeroProgress(100);
-      return;
-    }
-
-    const duration = 5500;
-    const started = performance.now();
-    let raf = 0;
-    let cancelled = false;
-
-    const tick = (now: number) => {
-      if (cancelled) return;
-      const p = Math.min(1, (now - started) / duration);
-      setHeroProgress(p * 100);
-      if (p < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        setHeroSlide((prev) => (prev + 1) % slides.length);
-        setHeroProgress(0);
-      }
-    };
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
-    };
-  }, [heroSlide, language, t.hero.slides]);
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animateCount = (el: HTMLElement) => {
-      const raw = el.dataset.countText ?? el.textContent ?? '';
-      el.dataset.countText = raw;
-      const match = raw.match(/\d[\d.,]*/);
-      if (!match) return;
-      const numStr = match[0];
-      const sepMatch = numStr.match(/[.,]/);
-      const sep = sepMatch ? sepMatch[0] : '';
-      const target = parseInt(numStr.replace(/[.,]/g, ''), 10);
-      if (!Number.isFinite(target)) return;
-      const idx = match.index ?? 0;
-      const prefix = raw.slice(0, idx);
-      const suffix = raw.slice(idx + numStr.length);
-      const fmt = (v: number) =>
-        sep ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(v);
-      const duration = 1100;
-      const startTime = performance.now();
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = prefix + fmt(Math.round(target * eased)) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = prefix + fmt(target) + suffix;
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if (reduce) return;
-
-    const countObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCount(entry.target as HTMLElement);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    document
-      .querySelectorAll<HTMLElement>('.stat-value')
-      .forEach((el) => countObserver.observe(el));
-
-    return () => countObserver.disconnect();
-  }, [language]);
-
-  const processIcons = [
-    <svg key="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="M3 7l9 6 9-6" />
-    </svg>,
-    <svg key="cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M4 10h16v8H4z" />
-      <path d="M4 14h16" />
-      <path d="M7 10V8a2 2 0 012-2h6a2 2 0 012 2v2" />
-      <path d="M16 18a3 3 0 100-6 3.2 3.2 0 00-.4 0" />
-    </svg>,
-    <svg key="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M7 3h7l5 5v13H7z" />
-      <path d="M14 3v5h5" />
-      <path d="M9 13h6M9 17h4" />
-      <circle cx="17" cy="17" r="3.2" />
-      <path d="M15.8 17l.8.8 1.6-1.6" />
-    </svg>,
-    <svg key="bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M6 10a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6" />
-      <path d="M10 20a2 2 0 004 0" />
-    </svg>,
-  ];
+  const [openWhy, setOpenWhy] = useState<number | null>(0);
+  const h = t.home;
+  const locale = language === 'tr' ? 'tr-TR' : 'en-GB';
+  const [exportNav, flyNav, erpNav] = t.productsNav.items;
 
   return (
     <>
-      <Head>
-        <title>{t.headTitle}</title>
-      </Head>
+      <Seo title={t.headTitle} description={t.meta.home} />
 
       <Layout>
-        {/* Hero — dynamic carousel + dictionary */}
+        {/* ---------- Hero ---------- */}
         <section className="hero">
-          <div className="hero-stage">
-            <div className="container hero-stage-inner">
-              <div className="hero-quote-mark" aria-hidden>
-                “
+          <div className="hero-bg" aria-hidden />
+
+          <div className="hero-globe">
+            <Globe className="hero-canvas" label={h.globeAria} originLabel={h.legend.origin} />
+
+            <div className="hero-float hero-float--score" aria-hidden>
+              <ScoreRing score={92} size={60} />
+              <div>
+                <p className="hf-k">{h.float.scoreLabel}</p>
+                <p className="hf-t">{h.float.scoreMarket}</p>
+                <p className="hf-s">{h.float.scoreNote}</p>
               </div>
-              <div className="hero-slides">
-                {t.hero.slides.map((slide, i) => (
-                  <div
-                    key={`${slide.name}-${i}`}
-                    className={`hero-slide ${i === heroSlide ? 'active' : ''}`}
-                    aria-hidden={i !== heroSlide}
-                  >
-                    <h1 className="hero-quote">
-                      {slide.quotePre}
-                      <span className="hero-quote-box">{slide.quoteHighlight}</span>
-                      {slide.quotePost}
-                    </h1>
-                    <div className="hero-slide-meta">
-                      <div>
-                        <p className="hero-slide-name">{slide.name}</p>
-                        <p className="hero-slide-role">{slide.role}</p>
-                      </div>
-                      <a className="btn btn-brutal" href={slide.href}>
-                        {slide.cta}
-                      </a>
-                    </div>
-                  </div>
-                ))}
+            </div>
+
+            <div className="hero-float hero-float--rfq" aria-hidden>
+              <span className="hf-icon">
+                <Icon name="doc" />
+              </span>
+              <div>
+                <p className="hf-k">
+                  {h.float.rfqLabel} · {h.float.rfqMeta}
+                </p>
+                <p className="hf-t">
+                  <span className="dot dot--pulse" />
+                  {h.float.rfqState}
+                </p>
               </div>
-              <div className="hero-progress" role="tablist" aria-label="Hero slides">
-                {t.hero.slides.map((slide, i) => (
-                  <button
-                    key={slide.name + i}
-                    type="button"
-                    className={`hero-progress-item ${i === heroSlide ? 'active' : ''} ${
-                      i < heroSlide ? 'done' : ''
-                    }`}
-                    role="tab"
-                    aria-selected={i === heroSlide}
-                    aria-label={`Slide ${i + 1}`}
-                    onClick={() => {
-                      setHeroSlide(i);
-                      setHeroProgress(0);
-                    }}
-                  >
-                    <span
-                      className="hero-progress-fill"
-                      style={
-                        i === heroSlide
-                          ? { width: `${heroProgress}%` }
-                          : i < heroSlide
-                            ? { width: '100%' }
-                            : { width: '0%' }
-                      }
-                    />
-                  </button>
-                ))}
-              </div>
+              <span className="hf-time">{h.float.rfqTime}</span>
             </div>
           </div>
 
-          <div className="logo-marquee" aria-label={t.hero.partnersMarquee.aria}>
-            <p className="logo-marquee-label">{t.hero.partnersMarquee.label}</p>
-            <div className="logo-marquee-viewport">
-              <div className="logo-marquee-track">
+          <div className="container-wide hero-inner">
+            <div className="hero-copy">
+              <Link className="hero-pill" href={h.pill.href}>
+                <span className="chip chip--brand">{h.pill.label}</span>
+                <span>{h.pill.text}</span>
+                <Icon name="arrow" />
+              </Link>
+
+              <h1 className="display hero-title">
+                <Rich text={h.title} />
+              </h1>
+
+              <p className="lead hero-lead">{nb(h.lead)}</p>
+
+              <div className="btn-row hero-cta">
+                <a className="btn btn-primary btn-lg" href="#products">
+                  {h.cta1}
+                  <Icon name="arrow" className="arr" />
+                </a>
+                <Link className="btn btn-ghost btn-lg" href="/contact">
+                  {h.cta2}
+                </Link>
+              </div>
+
+              <ul className="hero-legend" aria-hidden>
+                <li>
+                  <i className="is-trade" />
+                  {h.legend.trade}
+                </li>
+                <li>
+                  <i className="is-air" />
+                  {h.legend.air}
+                </li>
+                <li className="hero-legend-drag">
+                  <Icon name="globe" />
+                  {h.legend.drag}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="container-wide hero-foot">
+            <dl className="hero-stats">
+              {h.stats.map((s) => (
+                <div key={s.label}>
+                  <dt>
+                    <CountUp text={s.value} />
+                  </dt>
+                  <dd>
+                    {s.label}
+                    <small>{s.source}</small>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ---------- Partners ---------- */}
+        <section className="logos" aria-label={t.hero.partnersMarquee.aria}>
+          <div className="container-wide logos-inner">
+            <p className="logos-label">{t.hero.partnersMarquee.label}</p>
+            <div className="marquee">
+              <div className="marquee-track">
                 {[0, 1].map((copy) => (
-                  <ul
-                    key={copy}
-                    className="logo-marquee-list"
-                    aria-hidden={copy === 1}
-                  >
+                  <ul className="marquee-list" key={copy} aria-hidden={copy === 1}>
                     {partnerLogos.map((logo) => (
-                      <li key={`${copy}-${logo.name}`} className="logo-marquee-item">
+                      <li key={`${copy}-${logo.name}`}>
                         <a
+                          className="logos-item"
                           href={logo.href}
                           target="_blank"
                           rel="noopener noreferrer"
                           title={logo.name}
+                          tabIndex={copy === 1 ? -1 : undefined}
                         >
                           {logo.src ? (
-                            <img src={logo.src} alt={logo.name} />
+                            <img
+                              src={logo.src}
+                              alt={logo.name}
+                              className={logo.mono ? 'is-mono' : undefined}
+                              loading="lazy"
+                            />
                           ) : (
-                            <span className="logo-marquee-word">{logo.name}</span>
+                            <span>{logo.name}</span>
                           )}
                         </a>
                       </li>
@@ -224,431 +252,228 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="hero-dict">
-            <div className="container hero-dict-inner">
-              <div className="hero-dict-head">
-                <p className="hero-kicker">AI PORT</p>
-                <p className="hero-phonetic">/ˌeɪ.aɪ pɔːrt/ · noun</p>
-              </div>
-              <h2 className="hero-title">
-                {t.hero.titlePre}
-                <span className="grad-text">{t.hero.titleHighlight}</span>
-                {t.hero.titlePost}
-              </h2>
-              <p
-                className="hero-desc"
-                dangerouslySetInnerHTML={{ __html: t.hero.descHtml }}
-              />
-              <div className="hero-cta">
-                <a className="btn btn-primary" href="#products">
-                  {t.nav.products}
-                </a>
-                <a className="btn btn-secondary" href="/contact">
-                  {t.nav.contact}
-                </a>
-              </div>
-            </div>
+        {/* ---------- Departures board ---------- */}
+        <section className="section" id="departures">
+          <div className="container">
+            <SectionHead
+              split
+              index="01"
+              eyebrow={h.board.eyebrow}
+              title={h.board.title}
+              lead={h.board.lead}
+            />
+            <DepartureBoard
+              heading={h.board.heading}
+              headingAlt={h.board.headingAlt}
+              hint={h.board.hint}
+              cols={h.board.cols}
+              rows={h.board.rows}
+              locale={locale}
+            />
           </div>
         </section>
 
-        {/* Products — Our Work style */}
-        <section id="products" className="section">
+        {/* ---------- Products ---------- */}
+        <section className="section section--alt" id="products">
           <div className="container">
-            <div className="section-head reveal">
-              <p className="section-label">{t.nav.products}</p>
-              <h2 className="section-title">{t.products.title}</h2>
-              <p className="section-subtitle">{t.products.subtitle}</p>
-            </div>
+            <SectionHead
+              center
+              index="02"
+              eyebrow={h.productsSec.eyebrow}
+              title={h.productsSec.title}
+              lead={h.productsSec.lead}
+            />
+          </div>
 
-            <div className="work-grid reveal-stagger">
-              {t.products.items.map((item) => (
-                <article className="work-card" key={item.href}>
-                  <div className="work-card-media">
-                    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+          <div className="container-wide showcase-list">
+            <Showcase
+              id="export-ai"
+              tone="brand"
+              logo={exportNav.logo}
+              logoAlt={exportNav.name}
+              tag={h.showcase.exportAi.tag}
+              title={h.showcase.exportAi.title}
+              desc={h.showcase.exportAi.desc}
+              bullets={h.showcase.exportAi.bullets}
+              footer={<MiniStats items={h.showcase.exportAi.stats} />}
+              cta={h.showcase.exportAi.cta}
+              href={exportNav.href}
+              external={{ label: h.showcase.exportAi.external, href: 'https://exportai.tr/' }}
+              visual={<ExportMock compact />}
+            />
+            <Showcase
+              id="fly-ai"
+              tone="amber"
+              reverse
+              logo={flyNav.logo}
+              logoAlt={flyNav.name}
+              tag={h.showcase.flyAi.tag}
+              title={h.showcase.flyAi.title}
+              desc={h.showcase.flyAi.desc}
+              bullets={h.showcase.flyAi.bullets}
+              footer={<MiniStats items={h.showcase.flyAi.stats} />}
+              cta={h.showcase.flyAi.cta}
+              href={flyNav.href}
+              external={{ label: h.showcase.flyAi.external, href: 'https://test.flyai.tr/' }}
+              visual={<RfqMock compact />}
+            />
+            <Showcase
+              id="partners"
+              tone="violet"
+              logo={erpNav.logo}
+              logoAlt={erpNav.name}
+              tag={h.showcase.erpAero.tag}
+              badge={h.showcase.erpAero.badge}
+              title={h.showcase.erpAero.title}
+              desc={h.showcase.erpAero.desc}
+              bullets={h.showcase.erpAero.bullets}
+              footer={
+                <ol className="showcase-flow">
+                  {t.partners.processSteps.map((step) => (
+                    <li key={step.title}>{step.title}</li>
+                  ))}
+                </ol>
+              }
+              cta={h.showcase.erpAero.cta}
+              href={erpNav.href}
+              external={{ label: h.showcase.erpAero.external, href: 'https://erp.aero/' }}
+              visual={<EmailFlowMock compact />}
+            />
+          </div>
+        </section>
+
+        {/* ---------- Services ---------- */}
+        <section className="section" id="services">
+          <div className="container">
+            <SectionHead
+              split
+              index="03"
+              eyebrow={h.servicesSec.eyebrow}
+              title={h.servicesSec.title}
+              lead={h.servicesSec.lead}
+            >
+              <Link className="tlink" href="/services" style={{ marginTop: 18 }}>
+                {h.servicesSec.cta}
+                <Icon name="arrow" />
+              </Link>
+            </SectionHead>
+
+            <div className="bento">
+              {t.servicesPage.cards.map((card, i) => (
+                <Link
+                  href={card.href}
+                  className={`card card--lift bento-card bento-card--${card.key}`}
+                  key={card.key}
+                  data-rv=""
+                  style={stagger(i % 2)}
+                >
+                  <div className="bento-visual">{SERVICE_VISUALS[card.key]}</div>
+                  <div className="bento-body">
+                    <div className="bento-top">
+                      <span className="icon-tile">
+                        <Icon name={card.icon as IconName} />
+                      </span>
+                      <span className="eyebrow eyebrow--plain">{card.label}</span>
+                      {!card.ready && (
+                        <span className="chip chip--amber">{t.servicesPage.soonBadge}</span>
+                      )}
+                    </div>
+                    <h3 className="h3">{card.title}</h3>
+                    <p className="bento-desc">{card.desc}</p>
+                    <ul className="bento-tags">
+                      {card.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                    <span className="tlink">
+                      {t.servicesPage.cardCta}
+                      <Icon name="arrow" />
+                    </span>
                   </div>
-                  <div className="work-card-body">
-                    <img src={item.logo} alt={item.logoAlt} className="work-card-logo" />
-                    <span className="work-card-tag">{item.tag}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                    <a className="link" href={item.href}>
-                      {item.linkLabel}
-                    </a>
-                  </div>
-                </article>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Competitive advantages — Boldare pattern */}
-        <section id="advantages" className="section">
-          <div className="container">
-            <div className="section-head reveal">
-              <h2 className="section-title">{t.advantages.title}</h2>
-              <p className="section-subtitle">{t.advantages.lead}</p>
+        {/* ---------- Why AI PORT ---------- */}
+        <section className="section section--alt" id="why">
+          <span id="advantages" className="anchor" />
+          <div className="container why">
+            <div className="why-side" data-rv="">
+              <p className="eyebrow">
+                <span className="idx">04</span>
+                {h.why.eyebrow}
+              </p>
+              <h2 className="h2">
+                <Rich text={h.why.title} />
+              </h2>
+              <div className="why-stat">
+                <span className="why-stat-v">
+                  <CountUp text={h.why.statValue} />
+                </span>
+                <p>{h.why.statText}</p>
+              </div>
             </div>
-            <div className="comp-list reveal-stagger">
+
+            <div className="faq why-list" data-rv="">
               {t.advantages.items.map((item, i) => {
-                const isOpen = openAdvantage === i;
+                const isOpen = openWhy === i;
                 return (
-                  <article className={`comp-item ${isOpen ? 'open' : ''}`} key={item.title}>
-                    <div className="comp-num">{i + 1}</div>
-                    <div className="comp-body">
-                      <h3>{item.title}</h3>
-                      <p>{isOpen ? item.full : item.teaser}</p>
+                  <div className={`faq-item${isOpen ? ' is-open' : ''}`} key={item.title}>
+                    <h3 style={{ margin: 0 }}>
                       <button
                         type="button"
-                        className="comp-more"
-                        onClick={() => setOpenAdvantage(isOpen ? null : i)}
+                        className="faq-q"
                         aria-expanded={isOpen}
+                        onClick={() => setOpenWhy(isOpen ? null : i)}
                       >
-                        {isOpen ? t.advantages.readLess : t.advantages.readMore}
+                        <span className="why-q">
+                          <span className="why-n">{String(i + 1).padStart(2, '0')}</span>
+                          {item.title}
+                        </span>
+                        <span className="faq-icon">
+                          <Icon name="plus" />
+                        </span>
                       </button>
+                    </h3>
+                    <div className="faq-a" {...(isOpen ? {} : { inert: '' as unknown as boolean })}>
+                      <div>
+                        <p className="why-a">{item.full}</p>
+                      </div>
                     </div>
-                  </article>
+                  </div>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Export AI */}
-        <section id="export-ai" className="section">
-          <div className="container">
-            <div className="section-head reveal">
-              <img
-                src="/assets/logos/ExportAI_Logo-Latest.png"
-                alt="Export AI"
-                className="section-logo"
-              />
-              <div className="section-label-row">
-                <p className="section-label">Export AI</p>
-                <p className="section-phonetic">{t.exportSection.phonetic}</p>
-              </div>
-              <h2 className="section-title">{t.exportSection.title}</h2>
-              <p className="section-subtitle">{t.exportSection.lead}</p>
+        {/* ---------- Contact ---------- */}
+        <section className="section" id="contact">
+          <div className="container contact-grid">
+            <div className="contact-side" data-rv="">
+              <p className="eyebrow">
+                <span className="idx">05</span>
+                {h.contactSec.eyebrow}
+              </p>
+              <h2 className="h2">
+                <Rich text={h.contactSec.title} />
+              </h2>
+              <p className="lead">{nb(t.contact.formLead)}</p>
+              <BoardingPass />
             </div>
-
-            <div className="split reveal">
-              <div className="split-media">
-                <img
-                  src="/assets/illustrations/export-ai-visual.png"
-                  alt={t.exportSection.visualAlt}
-                  loading="lazy"
-                />
-              </div>
-              <div className="split-copy">
-                <h3>{t.exportSection.mapHeading}</h3>
-                <p>{t.exportSection.mapText}</p>
-                <ul>
-                  {t.exportSection.mapBullets.map((b, i) => (
-                    <li key={i}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="panel-box reveal">
-              <h4>{t.exportSection.panelTitle}</h4>
-              <ul>
-                {t.exportSection.panelItems.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="stats-strip reveal-stagger">
-              {t.exportSection.stats.map((stat, i) => (
-                <div className="stat-cell" key={i}>
-                  <p className="stat-value">{stat.value}</p>
-                  <p className="stat-label">{stat.label}</p>
-                  <p className="stat-detail">{stat.detail}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="advantage-list reveal-stagger">
-              {t.exportSection.features.map((feature, i) => (
-                <article className="advantage-item" key={i}>
-                  <div className="advantage-num">{String(i + 1).padStart(2, '0')}</div>
-                  <div>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.desc}</p>
-                    <ul>
-                      {feature.bullets.map((b, j) => (
-                        <li key={j}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="process-row reveal-stagger">
-              {t.exportSection.process.map((step) => (
-                <div className="process-step" key={step.n}>
-                  <div className="n">{step.n}</div>
-                  <h4>{step.t}</h4>
-                  <p>{step.d}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="overview-grid reveal-stagger">
-              {t.exportSection.overview.map((block, i) => (
-                <div className="overview-card" key={i}>
-                  <h4>{block.title}</h4>
-                  <ul>
-                    {block.items.map((item, j) => (
-                      <li key={j}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="reveal" style={{ marginTop: 48 }}>
-              <h3 className="section-title" style={{ fontSize: 28 }}>
-                {t.exportSection.faqHeading}
-              </h3>
-              <div className="faq-grid">
-                {t.exportSection.faqs.map((faq, i) => (
-                  <div className="faq-item" key={i}>
-                    <h4>{faq.q}</h4>
-                    <p>{faq.a}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="why-box reveal">
-              <h4>{t.exportSection.trustTitle}</h4>
-              <ul className="trust-list">
-                {t.exportSection.trustItems.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="section-cta reveal">
-              <div>
-                <h3 className="section-title" style={{ fontSize: 28, marginBottom: 8 }}>
-                  {t.exportSection.ctaTitle}
-                </h3>
-                <p className="section-subtitle">{t.exportSection.ctaText}</p>
-              </div>
-            </div>
-            <div className="section-cta reveal">
-              <a className="btn btn-primary" href="/contact">
-                {t.exportSection.ctaBtn}
-              </a>
-              <a
-                className="btn btn-secondary"
-                href="https://exportai.tr/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.hero.exportCard.cta}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* FLY AI */}
-        <section id="fly-ai" className="section">
-          <div className="container">
-            <div className="section-head reveal">
-              <img
-                src="/assets/logos/FlyAI-Logo-Latest.png"
-                alt="FLY AI"
-                className="section-logo"
-              />
-              <div className="section-label-row">
-                <p className="section-label">FLY AI</p>
-                <p className="section-phonetic">{t.flySection.phonetic}</p>
-              </div>
-              <h2 className="section-title">{t.flySection.title}</h2>
-              <p className="section-subtitle">{t.flySection.lead}</p>
-            </div>
-
-            <div className="split reveal">
-              <div className="split-media">
-                <img
-                  src="/assets/illustrations/flyai-visual.png"
-                  alt={t.flySection.visualAlt}
-                  loading="lazy"
-                />
-              </div>
-              <div className="split-copy">
-                <div className="stats-strip stats-strip--compact" style={{ marginTop: 0 }}>
-                  {t.hero.flyCard.stats.map((stat, i) => (
-                    <div className="stat-cell" key={i}>
-                      <p className="stat-value">{stat.value}</p>
-                      <p className="stat-label">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="card-grid reveal-stagger">
-              {t.flySection.cards.map((card, i) => (
-                <article className="card" key={i}>
-                  <h3>{card.title}</h3>
-                  <p>{card.desc}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="why-box reveal">
-              <h4>{t.flySection.whyTitle}</h4>
-              <ul>
-                {t.flySection.whyItems.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="section-cta reveal">
-              <a className="btn btn-primary" href="/contact">
-                {t.flySection.ctaBtn}
-              </a>
-              <a
-                className="btn btn-secondary"
-                href="https://test.flyai.tr/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.hero.flyCard.cta}
-              </a>
-              <a className="btn btn-link" href="#export-ai">
-                {t.flySection.ctaLink}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Partners */}
-        <section id="partners" className="section">
-          <div className="container">
-            <div className="partners-brand reveal">
-              <img
-                src="/assets/logos/ERP-aero-logo-black.svg"
-                alt={t.partners.logoAlt}
-                className="partners-logo"
-              />
-              <span className="partners-badge">{t.partners.badge}</span>
-            </div>
-            <div className="section-head reveal">
-              <h2 className="section-title">{t.partners.title}</h2>
-              <p className="section-subtitle">{t.partners.lead}</p>
-            </div>
-
-            <div className="partners-hero reveal">
-              <img
-                src="/assets/illustrations/erp-aero/hero-ai-email.jpg"
-                alt={t.partners.visualAlt}
-                loading="lazy"
+            <div className="card card-pad contact-card" data-rv="scale">
+              <ContactForm
+                labels={t.contact}
+                defaultSubject={language === 'tr' ? 'Demo / İletişim' : 'Demo / Contact'}
               />
             </div>
-
-            <div className="partners-product reveal">
-              <div>
-                <h3 className="partners-product-title">{t.partners.productTitle}</h3>
-                <p className="section-subtitle">{t.partners.productLead}</p>
-              </div>
-              <div className="partners-product-visual">
-                <img
-                  src="/assets/illustrations/erp-aero/product-overview.jpg"
-                  alt={t.partners.productVisualAlt}
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div className="card-grid reveal-stagger">
-              {t.partners.features.map((feature, i) => (
-                <article className="card" key={i} style={{ padding: 0, overflow: 'hidden' }}>
-                  <div className="feature-media" style={{ margin: 0 }}>
-                    <img src={feature.image} alt={feature.imageAlt} loading="lazy" />
-                  </div>
-                  <div style={{ padding: 24 }}>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.desc}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="partners-process reveal">
-              <h3 className="section-title" style={{ fontSize: 28 }}>
-                {t.partners.processTitle}
-              </h3>
-              <div
-                className="partners-process-visual"
-                role="img"
-                aria-label={t.partners.processAlt}
-              >
-                {t.partners.processSteps.map((step, idx) => (
-                  <div className="partners-process-step" key={idx}>
-                    <div className="partners-process-icon" aria-hidden>
-                      {processIcons[idx]}
-                    </div>
-                    <div className="partners-process-copy">
-                      <strong>{step.title}</strong>
-                      <span>{step.desc}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="section-cta reveal">
-              <a className="btn btn-primary" href="/contact">
-                {t.partners.ctaBtn}
-              </a>
-              <a
-                className="btn btn-link"
-                href="https://erp.aero/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.partners.ctaExternal}
-              </a>
-            </div>
           </div>
-        </section>
-
-        {/* Insights */}
-        <section id="insights" className="section">
-          <div className="container">
-            <div className="section-head reveal">
-              <p className="section-label">{t.nav.insights}</p>
-              <h2 className="section-title">{t.insights.title}</h2>
-              <p className="section-subtitle">{t.insights.subtitle}</p>
-            </div>
-            <div className="tags reveal-stagger">
-              {t.insights.tags.map((tag) => (
-                <span className="tag" key={tag}>
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="section">
-          <div className="container">
-            <div className="section-head reveal">
-              <h2 className="section-title">{t.contact.formTitle}</h2>
-              <p className="section-subtitle">{t.contact.formLead}</p>
-            </div>
-            <div className="form-page-wrap reveal">
-              <ContactForm labels={t.contact} defaultSubject="Demo / İletişim" />
-            </div>
+          <div className="container contact-runway">
+            <Runway />
           </div>
         </section>
       </Layout>

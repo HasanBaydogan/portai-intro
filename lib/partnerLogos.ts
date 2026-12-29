@@ -2,6 +2,8 @@ export type PartnerLogo = {
   name: string;
   href: string;
   src?: string;
+  /** Single-colour mark: flattened to white so it reads on the dark background. */
+  mono?: boolean;
 };
 
 /** Order: ERP.aero → Volza → ImportYeti → AWS → complementary ecosystem brands */
@@ -19,12 +21,12 @@ export const partnerLogos: PartnerLogo[] = [
   {
     name: 'ImportYeti',
     href: 'https://www.importyeti.com/',
-    src: '/assets/logos/partners/importyeti.png',
   },
   {
     name: 'AWS',
     href: 'https://aws.amazon.com/',
     src: '/assets/logos/partners/aws.svg',
+    mono: true,
   },
   {
     name: 'ImportGenius',
@@ -45,15 +47,18 @@ export const partnerLogos: PartnerLogo[] = [
     name: 'Google Cloud',
     href: 'https://cloud.google.com/',
     src: '/assets/logos/partners/googlecloud.svg',
+    mono: true,
   },
   {
     name: 'Microsoft Azure',
     href: 'https://azure.microsoft.com/',
     src: '/assets/logos/partners/microsoftazure.svg',
+    mono: true,
   },
   {
     name: 'OpenAI',
     href: 'https://openai.com/',
     src: '/assets/logos/partners/openai.svg',
+    mono: true,
   },
 ];

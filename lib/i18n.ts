@@ -1,5 +1,9 @@
 // Full bilingual content dictionary for the landing page.
 // `tr` is the source of truth; `en` must mirror its exact shape.
+// Copy added with the redesign lives in i18n.extra.{tr,en}.ts and is merged in at the bottom.
+
+import { trExtra } from './i18n.extra.tr';
+import { enExtra } from './i18n.extra.en';
 
 const tr = {
   headTitle: 'Modern Web Tabanlı Yazılım Ürünleri | Şirketinizin Teknoloji Ortağı',
@@ -30,13 +34,13 @@ const tr = {
     allHref: '/services',
     highlightLabel: 'Yüksek talep',
     highlightTitle: 'ELIA & AI e-posta asistanı — ERP.aero yapay zekâ özellikleri',
-    highlightHref: '/#partners',
+    highlightHref: '/products/erp-aero',
     lines: [
       {
         key: 'ai',
         label: 'AI Servisleri',
         href: '/services/ai',
-        icon: 'product',
+        icon: 'spark',
         items: [
           { label: 'AI fırsat sprinti', href: '/services/ai#paths' },
           { label: 'AI ürün geliştirme', href: '/services/ai#paths' },
@@ -50,7 +54,7 @@ const tr = {
         key: 'digital-product',
         label: 'Dijital Ürün',
         href: '/services/digital-product',
-        icon: 'create',
+        icon: 'layers',
         items: [
           { label: 'Ürün prototipleme', href: '/services/digital-product#stages' },
           { label: 'MVP geliştirme', href: '/services/digital-product#stages' },
@@ -64,7 +68,7 @@ const tr = {
         key: 'e-commerce',
         label: 'E-Ticaret',
         href: '/services/e-commerce',
-        icon: 'ecommerce',
+        icon: 'cart',
         items: [
           { label: 'E-ticaret paketleri', href: '/services/e-commerce#packages' },
           { label: 'Pazaryeri & ödeme entegrasyonları', href: '/services/e-commerce#packages' },
@@ -77,7 +81,7 @@ const tr = {
         key: 'hardware',
         label: 'Donanım',
         href: '/services/hardware',
-        icon: 'hardware',
+        icon: 'cpu',
         items: [
           { label: 'Donanım tedarik & kurulum', href: '/services/hardware#scope' },
           { label: 'Sunucu & altyapı çözümleri', href: '/services/hardware#scope' },
@@ -427,21 +431,21 @@ const tr = {
         title: 'Müşteri RFQ e-posta ayrıştırma',
         desc:
           'Gelen müşteri RFQ e-postalarını (metin veya Excel ekleri) otomatik ayrıştırır ve ERP alanlarına işler; yapay zekâ ile oluşturulmuş kayıt olarak işaretler.',
-        image: '/assets/illustrations/erp-aero/feature-rfq-email.jpg',
+        image: '/assets/media/erp-rfq.webp',
         imageAlt: 'Uçak kanadı üzerinde e-posta ağı görseli',
       },
       {
         title: 'Tedarikçi teklif e-posta ayrıştırma',
         desc:
           'Tedarikçi fiyat yanıtlarını fiyat, izlenebilirlik ve sertifikalarla birlikte otomatik doldurur; ilgili açık RFQ’ları olan tüm satış temsilcilerini bilgilendirir.',
-        image: '/assets/illustrations/erp-aero/feature-vendor-quote.jpg',
+        image: '/assets/media/erp-vendor.webp',
         imageAlt: 'Parça doğrulama ve teklif verisi görseli',
       },
       {
         title: 'ELIA — Kişisel yapay zekâ asistanı',
         desc:
           'Yalnızca sizin ERP veriniz üzerinde çalışan özel asistan; fiyat stratejisi, teslim süresi ve bağlamsal içgörüler sunar. Web araması yapmaz.',
-        image: '/assets/illustrations/erp-aero/feature-elia.jpg',
+        image: '/assets/media/erp-elia.webp',
         imageAlt: 'Uçuş analitiği paneli ve ELIA asistanı',
       },
     ],
@@ -708,7 +712,7 @@ const tr = {
     cards: [
       {
         key: 'ai',
-        icon: 'product',
+        icon: 'spark',
         label: 'AI Servisleri',
         title: 'Ürününüze yapay zekâ getirin',
         desc:
@@ -724,7 +728,7 @@ const tr = {
       },
       {
         key: 'digital-product',
-        icon: 'create',
+        icon: 'layers',
         label: 'Dijital Ürün',
         title: 'Uçtan uca dijital ürün geliştirme',
         desc:
@@ -740,7 +744,7 @@ const tr = {
       },
       {
         key: 'e-commerce',
-        icon: 'ecommerce',
+        icon: 'cart',
         label: 'E-Ticaret',
         title: 'E-ticaret altyapısı ve entegrasyonlar',
         desc:
@@ -756,7 +760,7 @@ const tr = {
       },
       {
         key: 'hardware',
-        icon: 'hardware',
+        icon: 'cpu',
         label: 'Donanım',
         title: 'Donanım, altyapı ve sistem entegrasyonu',
         desc:
@@ -889,7 +893,7 @@ const tr = {
         desc:
           'Sekiz ürün grubu ve yetmiş beşin üzerinde ürünle kurulan katalog; sepet, filtreleme ve sıralama, sipariş takibi ile mesafeli satış ve iade süreçleri yayında.',
         href: 'https://dekorumpanel.tr/',
-        image: '/assets/references/dekorumpanel.jpg',
+        image: '/assets/media/ref-dekorum.webp',
         imageAlt: 'Dekorum Panel e-ticaret sitesinin ana sayfası',
         cta: 'Siteyi ziyaret edin',
       },
@@ -900,7 +904,7 @@ const tr = {
         desc:
           'Kapak rengi, ayna ve taş evye eksenlerinin çaprazlandığı çok varyantlı ürün yapısı; koleksiyon sayfaları, kampanya kurgusu ve müşteri yorumlarıyla birlikte kuruldu.',
         href: 'https://vitarobanyo.com/',
-        image: '/assets/references/vitarobanyo.jpg',
+        image: '/assets/media/ref-vitaro.webp',
         imageAlt: 'Vitaro Banyo e-ticaret sitesinin ana sayfası',
         cta: 'Siteyi ziyaret edin',
       },
@@ -924,25 +928,25 @@ const tr = {
     whatLead: 'Dört çıktı tek akışta üretilir ve doğrudan e-ticaret panelinize girilir.',
     what: [
       {
-        icon: 'product',
+        icon: 'image',
         title: 'Stüdyo kalitesinde görsel seti',
         desc:
           'Ürün başına 8–10 görsel. Arka plan, ışık, gölge ve perspektif marka görsel dilinize göre standartlaştırılır.',
       },
       {
-        icon: 'export',
+        icon: 'text',
         title: 'SEO uyumlu ürün metni',
         desc:
           'Marka diline uygun başlık, ürün açıklaması ve meta açıklama; arama motorlarında bulunur olacak şekilde yazılır.',
       },
       {
-        icon: 'workflow',
+        icon: 'grid',
         title: 'Varyant kombinasyon görselleri',
         desc:
           'Renk, kapak, doku ve ölçü eksenlerinin kombinasyonları ayrı ayrı üretilir; sitede ilgili varyant seçildiğinde otomatik değişecek şekilde eşleştirilir.',
       },
       {
-        icon: 'qa',
+        icon: 'doc',
         title: 'Varyantlı katalog girişi',
         desc:
           'Kategori ağacı, varyant eksenleri ve ürün özellik alanları tanımlanır; ürünler tüm seçenekleriyle birlikte panele girilir.',
@@ -1112,13 +1116,13 @@ const en: typeof tr = {
     allHref: '/services',
     highlightLabel: 'High-demand service',
     highlightTitle: 'ELIA & AI Email Assistant — ERP.aero AI capabilities',
-    highlightHref: '/#partners',
+    highlightHref: '/products/erp-aero',
     lines: [
       {
         key: 'ai',
         label: 'AI Services',
         href: '/services/ai',
-        icon: 'product',
+        icon: 'spark',
         items: [
           { label: 'AI opportunity sprint', href: '/services/ai#paths' },
           { label: 'AI product development', href: '/services/ai#paths' },
@@ -1132,7 +1136,7 @@ const en: typeof tr = {
         key: 'digital-product',
         label: 'Digital Product',
         href: '/services/digital-product',
-        icon: 'create',
+        icon: 'layers',
         items: [
           { label: 'Product prototyping', href: '/services/digital-product#stages' },
           { label: 'MVP development', href: '/services/digital-product#stages' },
@@ -1146,7 +1150,7 @@ const en: typeof tr = {
         key: 'e-commerce',
         label: 'E-Commerce',
         href: '/services/e-commerce',
-        icon: 'ecommerce',
+        icon: 'cart',
         items: [
           { label: 'E-commerce packages', href: '/services/e-commerce#packages' },
           { label: 'Marketplace & payment integrations', href: '/services/e-commerce#packages' },
@@ -1159,7 +1163,7 @@ const en: typeof tr = {
         key: 'hardware',
         label: 'Hardware',
         href: '/services/hardware',
-        icon: 'hardware',
+        icon: 'cpu',
         items: [
           { label: 'Hardware sourcing & setup', href: '/services/hardware#scope' },
           { label: 'Server & infrastructure solutions', href: '/services/hardware#scope' },
@@ -1509,21 +1513,21 @@ const en: typeof tr = {
         title: 'Customer RFQ email parsing',
         desc:
           'Automatically extracts incoming customer RFQs from email (plain text or Excel attachments) into the right ERP fields, flagged as AI-generated.',
-        image: '/assets/illustrations/erp-aero/feature-rfq-email.jpg',
+        image: '/assets/media/erp-rfq.webp',
         imageAlt: 'Aircraft wing with email network overlay',
       },
       {
         title: 'Vendor quotation email parsing',
         desc:
           'Parses vendor replies with pricing, traceability and certificates into the correct fields, and notifies every salesperson with a matching open RFQ.',
-        image: '/assets/illustrations/erp-aero/feature-vendor-quote.jpg',
+        image: '/assets/media/erp-vendor.webp',
         imageAlt: 'Part verification and quotation data visual',
       },
       {
         title: 'ELIA — Personal AI assistant',
         desc:
           'A private assistant that analyzes only your ERP data — not the web — for pricing strategy, lead times and contextual guidance.',
-        image: '/assets/illustrations/erp-aero/feature-elia.jpg',
+        image: '/assets/media/erp-elia.webp',
         imageAlt: 'Flight analytics panel and ELIA assistant',
       },
     ],
@@ -1790,7 +1794,7 @@ const en: typeof tr = {
     cards: [
       {
         key: 'ai',
-        icon: 'product',
+        icon: 'spark',
         label: 'AI Services',
         title: 'Bring AI into your product',
         desc:
@@ -1806,7 +1810,7 @@ const en: typeof tr = {
       },
       {
         key: 'digital-product',
-        icon: 'create',
+        icon: 'layers',
         label: 'Digital Product',
         title: 'End-to-end digital product development',
         desc:
@@ -1822,7 +1826,7 @@ const en: typeof tr = {
       },
       {
         key: 'e-commerce',
-        icon: 'ecommerce',
+        icon: 'cart',
         label: 'E-Commerce',
         title: 'E-commerce platforms and integrations',
         desc:
@@ -1838,7 +1842,7 @@ const en: typeof tr = {
       },
       {
         key: 'hardware',
-        icon: 'hardware',
+        icon: 'cpu',
         label: 'Hardware',
         title: 'Hardware, infrastructure and system integration',
         desc:
@@ -1971,7 +1975,7 @@ const en: typeof tr = {
         desc:
           'A catalog of eight product groups and over seventy-five products; cart, filtering and sorting, order tracking, plus distance-selling and returns flows all live.',
         href: 'https://dekorumpanel.tr/',
-        image: '/assets/references/dekorumpanel.jpg',
+        image: '/assets/media/ref-dekorum.webp',
         imageAlt: 'Home page of the Dekorum Panel e-commerce site',
         cta: 'Visit the site',
       },
@@ -1982,7 +1986,7 @@ const en: typeof tr = {
         desc:
           'A heavily variant-driven catalog crossing door colour, mirror and stone basin axes; delivered together with collection pages, campaign mechanics and customer reviews.',
         href: 'https://vitarobanyo.com/',
-        image: '/assets/references/vitarobanyo.jpg',
+        image: '/assets/media/ref-vitaro.webp',
         imageAlt: 'Home page of the Vitaro Banyo e-commerce site',
         cta: 'Visit the site',
       },
@@ -2006,25 +2010,25 @@ const en: typeof tr = {
     whatLead: 'Four outputs produced in one flow and entered straight into your store admin.',
     what: [
       {
-        icon: 'product',
+        icon: 'image',
         title: 'Studio-quality image set',
         desc:
           '8–10 images per product. Background, lighting, shadow and perspective are standardised to your brand’s visual language.',
       },
       {
-        icon: 'export',
+        icon: 'text',
         title: 'SEO-ready product copy',
         desc:
           'Title, product description and meta description written in your brand’s voice and built to be found in search.',
       },
       {
-        icon: 'workflow',
+        icon: 'grid',
         title: 'Variant combination imagery',
         desc:
           'Every combination across colour, door, texture and size axes is produced separately and mapped so the image switches automatically when a variant is selected.',
       },
       {
-        icon: 'qa',
+        icon: 'doc',
         title: 'Variant-aware catalog entry',
         desc:
           'Category tree, variant axes and product attribute fields are defined, then products are entered with all of their options.',
@@ -2165,5 +2169,8 @@ const en: typeof tr = {
   },
 };
 
-export const content = { tr, en };
+export const content = {
+  tr: { ...tr, ...trExtra },
+  en: { ...en, ...enExtra },
+};
 export type Lang = keyof typeof content;
