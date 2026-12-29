@@ -194,8 +194,8 @@ export const trExtra = {
           name: 'Donanım',
           dest: 'ALTYAPI VE ENTEGRASYON',
           gate: '07',
-          status: 'Yakında',
-          tone: 'muted',
+          status: 'Hizmette',
+          tone: 'brand',
           href: '/services/hardware',
         },
       ],
@@ -589,7 +589,87 @@ export const trExtra = {
   },
   hardwareX: {
     heroTitle: 'Donanım, altyapı ve *sistem entegrasyonu*',
+    heroLead:
+      'Yazılımın üzerinde çalıştığı altyapıyı da aynı ekiple kuruyoruz. Donanım tedarikinden sunucu ve ağ altyapısına, sistem entegrasyonundan IoT çözümlerine ve sürekli teknik desteğe kadar tüm süreci tek sözleşme altında yönetiyoruz.',
+    heroSecondary: 'Kapsamı inceleyin',
     scopeEyebrow: 'Kapsam',
+    areasTitle: 'Altyapıdan entegrasyona *beş çalışma alanı.*',
+    areasLead:
+      'İhtiyacınız tek bir alanla sınırlı olabilir veya uçtan uca bir kurulum gerektirebilir. Kapsam, keşif çalışmasının ardından birlikte belirlenir.',
+    areas: [
+      {
+        title: 'Donanım tedarik ve kurulum',
+        desc: 'İhtiyaca uygun donanımın belirlenmesi, tedariki ve yerinde devreye alınması.',
+        items: [
+          'İhtiyaç analizi ve ürün seçimi',
+          'Sunucu, istemci ve çevre birimi tedariki',
+          'Yerinde kurulum ve devreye alma',
+          'Envanter ve garanti takibi',
+        ],
+      },
+      {
+        title: 'Sunucu ve altyapı çözümleri',
+        desc: 'Yerinde, bulutta veya hibrit yapıda; ölçeklenebilir ve yedekli sunucu altyapısı.',
+        items: [
+          'Yerinde, bulut ve hibrit mimari tasarımı',
+          'Sanallaştırma ve depolama',
+          'Yedekleme ve felaket kurtarma planı',
+          'İzleme ve kapasite planlaması',
+        ],
+      },
+      {
+        title: 'Ağ ve sistem entegrasyonu',
+        desc: 'Güvenli ağ altyapısı ve mevcut sistemlerinizin birbirleriyle uyumlu çalışması.',
+        items: [
+          'Kablolu ve kablosuz ağ tasarımı',
+          'Güvenlik duvarı, VPN ve erişim yönetimi',
+          'ERP, e-ticaret ve saha sistemleri entegrasyonu',
+          'Veri aktarımı ve API bağlantıları',
+        ],
+      },
+      {
+        title: 'IoT ve gömülü sistemler',
+        desc: 'Sahadaki cihazlardan veri toplayan ve bu veriyi yazılımlarınıza taşıyan çözümler.',
+        items: [
+          'Sensör ve cihaz seçimi',
+          'Veri toplama ve ağ geçidi kurulumu',
+          'Cihaz yazılımı ve uzaktan yönetim',
+          'Verinin panellere ve yapay zekâ modellerine aktarımı',
+        ],
+      },
+      {
+        title: 'Teknik destek ve bakım',
+        desc: 'Kurulum sonrasında sistemlerin kesintisiz çalışması için düzenli bakım ve destek.',
+        items: [
+          'Periyodik bakım ve güncelleme',
+          'Uzaktan ve yerinde destek',
+          'Arıza takibi ve raporlama',
+          'Hizmet seviyesi anlaşması (SLA) seçenekleri',
+        ],
+      },
+    ],
+    processEyebrow: 'Süreç',
+    processTitle: 'Keşiften devreye almaya *dört adım.*',
+    processLead:
+      'Her proje mevcut durumun yerinde incelenmesiyle başlar; kurulum, test ve devir aşamaları yazılı bir plana bağlı olarak yürütülür.',
+    process: [
+      {
+        title: 'Keşif ve ihtiyaç analizi',
+        desc: 'Mevcut altyapınızı, kullanım senaryolarınızı ve büyüme hedeflerinizi inceleriz.',
+      },
+      {
+        title: 'Tasarım ve teklif',
+        desc: 'Mimariyi, ürün listesini, takvimi ve bütçeyi içeren yazılı bir teklif sunarız.',
+      },
+      {
+        title: 'Kurulum ve entegrasyon',
+        desc: 'Donanımı kurar, ağ ve sistem entegrasyonlarını tamamlar, testleri birlikte yürütürüz.',
+      },
+      {
+        title: 'Devir ve destek',
+        desc: 'Dokümantasyon ve eğitimle sistemi devreder, bakım ve destek sürecini başlatırız.',
+      },
+    ],
   },
   contactX: {
     eyebrow: 'İletişim',

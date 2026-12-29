@@ -192,8 +192,8 @@ export const enExtra: typeof trExtra = {
           name: 'Hardware',
           dest: 'INFRA AND INTEGRATION',
           gate: '07',
-          status: 'Coming soon',
-          tone: 'muted',
+          status: 'Available',
+          tone: 'brand',
           href: '/services/hardware',
         },
       ],
@@ -587,7 +587,87 @@ export const enExtra: typeof trExtra = {
   },
   hardwareX: {
     heroTitle: 'Hardware, infrastructure and *system integration*',
+    heroLead:
+      'We also build the infrastructure your software runs on, with the same team. From hardware sourcing to server and network infrastructure, from system integration to IoT solutions and ongoing technical support, we manage the whole process under a single contract.',
+    heroSecondary: 'Review the scope',
     scopeEyebrow: 'Scope',
+    areasTitle: 'Five areas of work, *from infrastructure to integration.*',
+    areasLead:
+      'Your requirement may be limited to a single area or may call for an end-to-end installation. The scope is defined together after a site survey.',
+    areas: [
+      {
+        title: 'Hardware sourcing and installation',
+        desc: 'Specifying, sourcing and commissioning the right hardware for the requirement.',
+        items: [
+          'Requirements analysis and product selection',
+          'Servers, client devices and peripherals',
+          'On-site installation and commissioning',
+          'Inventory and warranty tracking',
+        ],
+      },
+      {
+        title: 'Server and infrastructure solutions',
+        desc: 'Scalable, redundant server infrastructure on premises, in the cloud or hybrid.',
+        items: [
+          'On-premises, cloud and hybrid architecture design',
+          'Virtualisation and storage',
+          'Backup and disaster recovery planning',
+          'Monitoring and capacity planning',
+        ],
+      },
+      {
+        title: 'Network and system integration',
+        desc: 'A secure network and existing systems that work together reliably.',
+        items: [
+          'Wired and wireless network design',
+          'Firewall, VPN and access management',
+          'ERP, e-commerce and field system integration',
+          'Data transfer and API connections',
+        ],
+      },
+      {
+        title: 'IoT and embedded systems',
+        desc: 'Solutions that collect data from devices in the field and deliver it to your software.',
+        items: [
+          'Sensor and device selection',
+          'Data collection and gateway set-up',
+          'Device firmware and remote management',
+          'Feeding data into dashboards and AI models',
+        ],
+      },
+      {
+        title: 'Technical support and maintenance',
+        desc: 'Regular maintenance and support to keep systems running without interruption.',
+        items: [
+          'Scheduled maintenance and updates',
+          'Remote and on-site support',
+          'Incident tracking and reporting',
+          'Service level agreement (SLA) options',
+        ],
+      },
+    ],
+    processEyebrow: 'Process',
+    processTitle: 'Four steps *from survey to commissioning.*',
+    processLead:
+      'Every project starts with an on-site review of the current state; installation, testing and handover follow a written plan.',
+    process: [
+      {
+        title: 'Survey and requirements analysis',
+        desc: 'We review your current infrastructure, usage scenarios and growth targets.',
+      },
+      {
+        title: 'Design and proposal',
+        desc: 'We present a written proposal covering architecture, bill of materials, schedule and budget.',
+      },
+      {
+        title: 'Installation and integration',
+        desc: 'We install the hardware, complete network and system integrations and run the tests with you.',
+      },
+      {
+        title: 'Handover and support',
+        desc: 'We hand over the system with documentation and training, and start maintenance and support.',
+      },
+    ],
   },
   contactX: {
     eyebrow: 'Contact',

@@ -399,7 +399,7 @@ export default function Layout({ children }: LayoutProps) {
               </a>
               <div className="ftr-social" aria-label={t.footer.socialLabel}>
                 <a
-                  href="https://www.linkedin.com/"
+                  href="https://www.linkedin.com/company/aiportsolutions"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"

@@ -15,6 +15,7 @@ import {
 import { useLanguage } from '@/lib/LanguageContext';
 
 const EXTERNAL = 'https://exportai.tr/';
+const LINKEDIN = 'https://www.linkedin.com/company/exportaitr';
 const MINIS = [<ScoreMock key="s" />, <LeadsMock key="l" />, <HsSearchMock key="h" />, <CompareMock key="c" />];
 
 export default function ExportAiPage() {
@@ -34,7 +35,21 @@ export default function ExportAiPage() {
           <PageHero
             crumbs={[{ label: t.ui.products, href: '/#products' }, { label: p.crumb }]}
             logo={{ src: nav.logo, alt: nav.name }}
-            chips={<span className="chip">{t.home.showcase.exportAi.tag}</span>}
+            chips={
+              <>
+                <span className="chip">{t.home.showcase.exportAi.tag}</span>
+                <a
+                  className="chip chip--link"
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Export AI LinkedIn"
+                >
+                  <Icon name="linkedin" />
+                  LinkedIn
+                </a>
+              </>
+            }
             title={p.heroTitle}
             lead={x.lead}
             strip={strip}
